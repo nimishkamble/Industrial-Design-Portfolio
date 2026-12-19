@@ -223,6 +223,17 @@ html.theme-vt::view-transition-old(root){z-index:1}
 @media(max-width:360px){.bar a{font-size:12.5px;padding:9px 8px}}
 @media(hover:none) and (pointer:coarse){.idx img{filter:grayscale(0) blur(2px) brightness(.74)}}
 @media(hover:none){.btn:hover{background:var(--card);color:inherit}.tt:hover{transform:none}}
+
+/* ===== Touch / small screens: centred, vertical-only page transitions ===== */
+@media (max-width:900px),(pointer:coarse){
+ ::view-transition-group(page){animation:none}
+ .vt[data-vt]::view-transition-old(page){animation:vt-out-m .32s cubic-bezier(.4,0,.6,1) both}
+ .vt[data-vt]::view-transition-new(page){animation:vt-in-m .62s cubic-bezier(.22,1,.36,1) .08s both}
+ .view.enter,.view.enter.fwd,.view.enter.back{animation:vt-in-m .6s cubic-bezier(.22,1,.36,1) both}
+ ::view-transition-old(page),::view-transition-new(page){will-change:opacity,transform}
+}
+@keyframes vt-out-m{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in-m{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
